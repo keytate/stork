@@ -257,7 +257,7 @@ func prepareTLS(httpServer *http.Server, s *RestAPISettings) error {
 	httpServer.TLSConfig = &tls.Config{
 		// Only use curves which have assembly implementations
 		// https://github.com/golang/go/tree/master/src/crypto/elliptic
-		CurvePreferences: []tls.CurveID{tls.CurveP256},
+		CurvePreferences: []tls.CurveID{tls.SecP256r1MLKEM768, tls.CurveP256},
 		// Use modern tls mode https://wiki.mozilla.org/Security/Server_Side_TLS#Modern_compatibility
 		NextProtos: []string{"h2", "http/1.1"},
 		// https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html
